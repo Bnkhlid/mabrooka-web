@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبروكة | مطبخ كوم الدكة — ALEXANDRIE</title>
+  <meta name="description" content="مينيو مطعم مبروكة التفاعلي — مطبخ كوم الدكة، أكل من إيد مبروكة، الإسكندرية (شارع فؤاد - الحي اللاتيني - باب شرق)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Lalezar&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- Sticky Interactive Control Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <button type="button" class="brand-pill" id="btnGoCover" title="العودة لغلاف المينيو">
+          <span class="brand-pill-dot"></span>
+          <span class="brand-pill-ar">مبروكة</span>
+          <span class="brand-pill-sub">كوم الدكة</span>
+        </button>
+
+        <div class="view-switcher" role="tablist" aria-label="طريقة عرض المينيو">
+          <button type="button" class="view-btn active" id="btnModeBook" data-mode="book" role="tab" aria-selected="true">
+            عرض الكتاب
+          </button>
+          <button type="button" class="view-btn" id="btnModeScroll" data-mode="scroll" role="tab" aria-selected="false">
+            كل الأقسام
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="ابحث في المينيو (كبدة، حواوشي، ملوخية...)"
+          aria-label="ابحث في المينيو"
+        />
+        <button type="button" class="search-clear" id="btnClearSearch" hidden aria-label="مسح البحث">&times;</button>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="tel:033902323" class="icon-link-btn" title="اتصل بنا: 033902323" aria-label="اتصل على 033902323">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="hide-sm">033902323</span>
+        </a>
+
+        <button type="button" class="cart-btn" id="btnOpenCart" aria-label="افتح طلبك">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>طلبك</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Navigation Chips -->
+    <nav class="category-bar" id="categoryBar" aria-label="أقسام المينيو"></nav>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <!-- Book Mode Navigation Header (only shown in book mode) -->
+    <div class="book-controls" id="bookControls">
+      <button type="button" class="book-nav-btn" id="btnPrevPage" aria-label="الصفحة السابقة">
+        <span class="arrow">&#8594;</span>
+        <span>السابق</span>
+      </button>
+
+      <div class="page-dots-wrap">
+        <span class="page-indicator" id="pageIndicator">صفحة 1 من 11</span>
+        <div class="page-dots" id="pageDots"></div>
+      </div>
+
+      <button type="button" class="book-nav-btn" id="btnNextPage" aria-label="الصفحة التالية">
+        <span>التالي</span>
+        <span class="arrow">&#8592;</span>
+      </button>
+    </div>
+
+    <!-- Rendered Menu Pages Container -->
+    <div class="menu-viewport" id="menuViewport"></div>
+
+    <!-- Empty search state -->
+    <div class="empty-search" id="emptySearch" hidden>
+      <div class="empty-search-card">
+        <p class="empty-title">لم يتم العثور على أطباق مطابقة</p>
+        <p class="empty-sub">جرّب البحث بكلمة أخرى أو اعرض كل الأقسام</p>
+        <button type="button" class="reset-filter-btn" id="btnResetFilters">عرض المينيو بالكامل</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Contact, Location & Social Footer -->
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div class="footer-col">
+        <h3 class="footer-heading">زورونا في كوم الدكة — الإسكندرية</h3>
+        <p class="footer-address">
+          12 شارع اللواء محمود حمدي خطاب — متفرع من شارع فؤاد — الحي اللاتيني — باب شرق
+        </p>
+        <p class="footer-hours">
+          <strong>المواعيد:</strong> من يوم الأحد ليوم الخميس &bull; 12 ص إلى 10 م
+        </p>
+        <div class="footer-cta-row">
+          <a href="https://maps.app.goo.gl/JV2gm4x3pDbeVNRy7" target="_blank" rel="noopener noreferrer" class="footer-btn footer-btn-gold">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>الموقع على خرائط جوجل</span>
+          </a>
+          <a href="tel:033902323" class="footer-btn footer-btn-outline">
+            <span>033902323</span>
+          </a>
+          <a href="tel:01551059323" class="footer-btn footer-btn-outline">
+            <span>01551059323</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-social-col">
+        <h3 class="footer-heading">تابعونا واطلبوا أونلاين</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com/people/Mabrooka-%D9%85%D8%A8%D8%B1%D9%88%D9%83%D8%A9/100089489067549/?mibextid=LQQJ4d" target="_blank" rel="noopener noreferrer" class="social-card social-fb">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+            <span>فيسبوك — مبروكة</span>
+          </a>
+          <a href="https://www.instagram.com/mabrooka_komaldikkah" target="_blank" rel="noopener noreferrer" class="social-card social-ig">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>@mabrooka_komaldikkah</span>
+          </a>
+          <a href="https://wa.me/201551059323" target="_blank" rel="noopener noreferrer" class="social-card social-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m5.81 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+            <span>واتساب: 01551059323</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-copy">مطبخ مبروكة — كوم الدكة، الإسكندرية &bull; أكل من إيد مبروكة</p>
+  </footer>
+
+  <!-- Floating Mobile Order Bar -->
+  <button type="button" class="floating-cart-bar" id="floatingCartBar" hidden>
+    <span class="fcb-right">
+      <strong id="fcbCount">0 أصناف</strong>
+      <span>عرض الطلب وإرساله</span>
+    </span>
+    <span class="fcb-total" id="fcbTotal">0 ج.م</span>
+  </button>
+
+  <!-- Order Tray Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">طلبك من مبروكة</h2>
+        <p>احسب طلبك وأرسله مباشرة عبر واتساب</p>
+      </div>
+      <button type="button" class="drawer-close" id="btnCloseCart" aria-label="إغلاق">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="drawer-notes">
+        <label for="orderNote">ملاحظات على الطلب (اختياري):</label>
+        <textarea id="orderNote" rows="2" placeholder="مثلاً: بدون شطة، العنوان بالتفصيل، مواعيد الاستلام..."></textarea>
+      </div>
+
+      <div class="drawer-summary">
+        <span>الإجمالي التقديري</span>
+        <strong id="cartTotalValue">0 ج.م</strong>
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn-whatsapp" id="btnSendWhatsapp">
+          إرسال الطلب عبر واتساب (01551059323)
+        </button>
+        <div class="drawer-sub-actions">
+          <a href="tel:033902323" class="btn-call-secondary">اتصال: 033902323</a>
+          <button type="button" class="btn-clear-cart" id="btnClearCart">تفريغ الطلب</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="menu-data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
